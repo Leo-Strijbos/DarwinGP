@@ -1,0 +1,115 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn,
+.btnSecondary {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 255, 200, 0.55);
+  background: rgba(0, 255, 200, 0.12);
+  color: #b8fff0;
+  box-shadow: 0 0 18px rgba(0, 255, 200, 0.15);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(0, 255, 200, 0.22);
+  box-shadow: 0 0 26px rgba(0, 255, 200, 0.28);
+}
+
+.btnSecondary {
+  border-color: rgba(255, 45, 140, 0.55);
+  background: rgba(255, 45, 140, 0.1);
+  color: #ffc8e6;
+  box-shadow: 0 0 18px rgba(255, 45, 140, 0.12);
+}
+
+.btnSecondary:hover {
+  background: rgba(255, 45, 140, 0.2);
+  box-shadow: 0 0 26px rgba(255, 45, 140, 0.22);
+}
+
+.btnEvo {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(120, 200, 255, 0.55);
+  background: rgba(80, 160, 255, 0.14);
+  color: #c8e8ff;
+  box-shadow: 0 0 18px rgba(80, 180, 255, 0.18);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btnEvo:hover {
+  background: rgba(80, 160, 255, 0.26);
+  box-shadow: 0 0 26px rgba(80, 180, 255, 0.32);
+}
+
+.btnPause,
+.btnStop {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(200, 210, 230, 0.35);
+  background: rgba(40, 50, 70, 0.5);
+  color: rgba(220, 230, 255, 0.85);
+}
+
+.btnPause:hover:not(:disabled),
+.btnStop:hover:not(:disabled) {
+  background: rgba(60, 70, 90, 0.65);
+}
+
+.btnPause:disabled,
+.btnStop:disabled,
+.btnSecondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 12px;
+  color: rgba(180, 210, 255, 0.55);
+  margin-left: auto;
+}
+
+.canvas {
+  width: 100%;
+  max-width: 920px;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  box-shadow: 0 0 40px rgba(0, 255, 200, 0.08);
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hint {
+    margin-left: 0;
+    width: 100%;
+  }
+}

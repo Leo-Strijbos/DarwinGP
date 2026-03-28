@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DarwinGP
 
-## Getting Started
+**DarwinGP** is a client-side **neuroevolution** toy: hundreds of tiny feed-forward networks drive neon “Tron-style” cars on **procedural closed circuits**. A **genetic algorithm** selects parents, crosses them over, mutates weights, and keeps elites—no server, no ML frameworks, just Next.js and a canvas.
 
-First, run the development server:
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## How to use the app
 
-To learn more about Next.js, take a look at the following resources:
+1. **Start Evolution** — Begins a new run: random track, population of **100** networks, generation **1**. Cars spawn near the start/finish line; mandated drive direction (CW / CCW) is held for **3–5 generations**, then flips for the next block (shown in the HUD as e.g. `3/4 gens this dir`).
+2. **Pause / Resume** — Freezes or continues the simulation (evolution mode only).
+3. **Reset Track** — New random circuit; in evolution mode the **current generation index** is kept and direction is recomputed for that generation.
+4. **Stop Evolution** — Returns to the small **demo** fleet with scripted steering (not the GA).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### What you’re watching
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Top-left HUD** — Generation, lap progress toward advancing, fitness stats, stall / hard-cap hints.
+- **Top-right panel** — Dynamic **hard cap** timer for the generation and how many cars have completed ≥1 lap.
+- **Start/finish** — Red line; **arrow** shows mandated lap direction for that generation.
+- **Sensors** — Shown for the current best car (cyan rays).
 
-## Deploy on Vercel
+### Expectations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Early generations are noisy: many cars spin, hug walls, or die off-track.
+- **Roughly 10–15 generations** is a reasonable ballpark before you often see smoother laps and clearer racing lines—highly dependent on track randomness and direction blocks.
+- Each generation uses a **new track**, so policies must generalise a bit; mandated direction alternates in **blocks** (not every gen) to reduce thrashing.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How it works (engineering sketch)
+
+| Piece | Role |
+|--------|------|
+| **Genome** | Weights for a small MLP: distance rays + speed + direction bit → hidden ReLU → steer + throttle. |
+| **Fitness** | Mostly **forward progress** along the track centreline in the mandated direction, plus small on-track bonuses and a **light penalty** for hugging walls (via ray distances). |
+| **GA** | Sort by fitness; top **10** copy unchanged; others from **weighted** elite parents, crossover, mutation (stronger early in a run). |
+| **Laps** | Start/finish seam in arc-length space; guards reduce bogus laps from spawn / sensor glitches. |
+
+Code lives under `lib/` (`evolution/`, `track/`, `car/`, `controller/`, etc.) and `components/RaceCanvas.tsx` ties the sim loop to the UI.
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) · React · TypeScript · HTML Canvas
+
+## License
+
+Private project; add a license file if you open-source it.
